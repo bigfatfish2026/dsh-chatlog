@@ -1,0 +1,28 @@
+{
+  "name": "dsh-chatlog",
+  "version": "0.1.0",
+  "description": "Semantic recall over past DSH conversations: chatdb/vectors.npy stays in memory, exposes chat_recall / chat_index",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/**/*",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "chatlog",
+    "vector-search"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
