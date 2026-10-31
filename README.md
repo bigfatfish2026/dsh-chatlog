@@ -12,15 +12,15 @@
 
 ## 数据从哪来
 
-`sbi/extract_sessions.py` 只保留 `user/message` 和 `assistant/message` 的正文，
+`chatdb/extract_sessions.py` 只保留 `user/message` 和 `assistant/message` 的正文，
 工具调用、工具结果、system 提示、运行时上下文全部丢弃；打成 350–900 字的块，
 块内保留「主人：」「鱼鱼：」标记；同内容块按哈希去重（fork 出来的会话不重复占位）。
 
-`sbi/build_chat_index.py` 用 bge-m3（`work.cerallin.top:8080`）打 1024 维向量。
+`chatdb/build_chat_index.py` 用 bge-m3（`work.cerallin.top:8080`）打 1024 维向量。
 
 ## 自动更新
 
-- `chat-index.timer`（systemd user，每天 04:30）跑 `sbi/chat_index.sh` 全量重建
+- `chat-index.timer`（systemd user，每天 04:30）跑 `chatdb/chat_index.sh` 全量重建
 - 索引文件 mtime/size 一变，插件下次查询自动重载，不用重启宿主
 
 ## 注意
