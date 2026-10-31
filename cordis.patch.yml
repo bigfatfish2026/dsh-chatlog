@@ -1,11 +1,9 @@
-# dsh-chatlog — 会话日志向量检索（chatdb 常驻内存，工具：chat_recall / chat_index）
+# dsh-chatlog — 会话日志向量检索（chatdb/chat.db 走 sqlite-vec，工具：chat_recall / chat_index）
 - insert:
     - id: dsh-chatlog
       name: 'dsh-chatlog'
       config:
         apiUrl: http://work.cerallin.top:8080
-        metaPath: ~/fatfish/chatdb/chunks.jsonl
-        vectorPath: ~/fatfish/chatdb/vectors.npy
         indexScript: ~/fatfish/sbi/chat_index.sh
         logPath: ~/fatfish/logs/chat-index.log
         topK: 5
