@@ -4,7 +4,7 @@
       name: 'dsh-chatlog'
       config:
         apiUrl: http://work.cerallin.top:8080
-        indexScript: ~/fatfish/chatdb/chat_index.sh
+        indexScript: ~/fatfish/plugins/dsh-chatlog/scripts/chat_index.sh
         logPath: ~/fatfish/logs/chat-index.log
         topK: 5
         textChars: 700
