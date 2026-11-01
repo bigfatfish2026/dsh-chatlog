@@ -1,4 +1,4 @@
-#!/opt/python/3.15.2/bin/python3
+#!/usr/bin/env python3
 """把 DSH 会话日志（session.v4.jsonl.zstd）拆成「可检索的对话片段」。
 
 只保留人说的话和鱼鱼说的话，工具调用/结果、系统提示、运行时上下文全部丢掉。
