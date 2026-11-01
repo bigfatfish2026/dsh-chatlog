@@ -1,4 +1,4 @@
-#!/opt/python/3.15.2/bin/python3
+#!/usr/bin/env python3
 """给会话日志建向量索引，直接写 chatdb/chat.db（sqlite-vec），跟跑团库分开互不干扰。
 
 2026-10-31 改造：不再产出 vectors.npy / chunks.jsonl，也不再维护 embed_cache.npz——
