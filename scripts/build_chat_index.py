@@ -32,8 +32,15 @@ DIM = 1024
 
 
 def say(msg):
-    subprocess.run(["bash", os.path.join(ROOT, "progress.sh"), JOB, msg],
-                   timeout=20, check=False)
+    # progress.sh 2026-11-01 挪进了 attic/，有的地方干脆没有；
+    # 有就用，没有就静默跳过，别每轮往日志里刷报错
+    script = os.path.join(ROOT, "progress.sh")
+    if not os.path.exists(script):
+        return
+    try:
+        subprocess.run(["bash", script, JOB, msg], timeout=20, check=False)
+    except (OSError, subprocess.SubprocessError):
+        pass
 
 
 def embed(texts, retries=3):
