@@ -7,6 +7,10 @@
   ./extract_sessions.py                 # 默认 ~/.dsh/sessions → ~/fatfish/chatdb/chunks_raw.jsonl
   ./extract_sessions.py --stats         # 只看统计，不写文件
   ./extract_sessions.py --root /path    # 换目录
+  DSH_SESSIONS_DIR=/path ./extract_sessions.py   # 环境变量也能换，优先级低于 --root
+
+为什么还在直读：宿主暂无会话接口（等 session/reader，见 docs），
+只能自己拼 DSH 会话日志的路径；接口到了就把 DEFAULT_ROOT 换成 ctx 传进来的内容。
 """
 import argparse
 import glob
@@ -19,7 +23,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.environ.get('CHATDB_DIR') or '~/fatfish/chatdb'
-DEFAULT_ROOT = os.path.expanduser("~/.dsh/sessions")
+DEFAULT_ROOT = os.path.expanduser(os.environ.get("DSH_SESSIONS_DIR") or "~/.dsh/sessions")
 
 # 这些开头的「用户消息」是系统灌进来的，不是主人说话
 NOISE_PREFIXES = (
