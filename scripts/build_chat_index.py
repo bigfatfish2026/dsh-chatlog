@@ -20,7 +20,7 @@ import sys
 import time
 import urllib.request
 
-ROOT = "~/fatfish"
+ROOT = os.path.expanduser("~/fatfish")
 SBI = os.path.join(ROOT, "sbi")
 CD = os.environ.get('CHATDB_DIR') or os.path.join(ROOT, 'chatdb')
 DB = os.path.join(CD, "chat.db")
