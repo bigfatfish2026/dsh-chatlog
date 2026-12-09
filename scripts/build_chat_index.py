@@ -26,7 +26,8 @@ CD = os.environ.get('CHATDB_DIR') or os.path.join(ROOT, 'chatdb')
 DB = os.path.join(CD, "chat.db")
 VEC_SO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                       "node_modules/sqlite-vec-linux-arm64/vec0.so")
-API = "http://work.cerallin.top:8080/embed"
+# 占位地址：按需替换成本地 embedding 服务，或用 EMBED_API 环境变量覆盖
+API = os.environ.get('EMBED_API') or "https://api.example.com/embed"
 JOB = "会话索引"
 DIM = 1024
 

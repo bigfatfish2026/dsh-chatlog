@@ -3,7 +3,8 @@
     - id: dsh-chatlog
       name: 'dsh-chatlog'
       config:
-        apiUrl: http://work.cerallin.top:8080
+        # 占位地址：按需替换成本地 embedding 服务（形如 http://127.0.0.1:8080）
+        apiUrl: https://api.example.com
         indexScript: ~/fatfish/plugins/dsh-chatlog/scripts/chat_index.sh
         logPath: ~/fatfish/logs/chat-index.log
         topK: 5

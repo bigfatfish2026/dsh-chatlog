@@ -26,7 +26,7 @@ bash scripts/chat_index.sh          # extract + embed，直接写 chatdb/chat.db
 工具调用、工具结果、system 提示、运行时上下文全部丢弃；打成 350–900 字的块，
 块内保留「主人：」「鱼鱼：」标记；同内容块按哈希去重（fork 出来的会话不重复占位）。
 
-`scripts/build_chat_index.py` 用 bge-m3（`work.cerallin.top:8080`）打 1024 维向量。
+`scripts/build_chat_index.py` 用 bge-m3（默认占位 `https://api.example.com`，按需替换成本地服务或设 `EMBED_API`）打 1024 维向量。
 
 ## 自动更新
 
