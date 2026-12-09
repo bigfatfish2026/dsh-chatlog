@@ -22,7 +22,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.environ.get('CHATDB_DIR') or '~/fatfish/chatdb'
+OUT_DIR = os.environ.get('CHATDB_DIR') or os.path.expanduser('~/fatfish/chatdb')
 DEFAULT_ROOT = os.path.expanduser(os.environ.get("DSH_SESSIONS_DIR") or "~/.dsh/sessions")
 
 # 这些开头的「用户消息」是系统灌进来的，不是主人说话
