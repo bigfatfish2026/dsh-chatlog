@@ -16,6 +16,10 @@
     "type": "git",
     "url": "git+https://github.com/bigfatfish2026/dsh-chatlog.git"
   },
+  "homepage": "https://github.com/bigfatfish2026/dsh-chatlog#readme",
+  "bugs": {
+    "url": "https://github.com/bigfatfish2026/dsh-chatlog/issues"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
