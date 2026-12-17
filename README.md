@@ -26,11 +26,23 @@ bash scripts/chat_index.sh          # extract + embed，直接写 chatdb/chat.db
 工具调用、工具结果、system 提示、运行时上下文全部丢弃；打成 350–900 字的块，
 块内保留「主人：」「鱼鱼：」标记；同内容块按哈希去重（fork 出来的会话不重复占位）。
 
-`scripts/build_chat_index.py` 用 bge-m3（默认占位 `https://api.example.com`，按需替换成本地服务或设 `EMBED_API`）打 1024 维向量。
+`scripts/build_chat_index.py` 用 bge-m3 打 1024 维向量。地址取自 `EMBED_API`，仓库里只留占位域名
+`https://api.example.com/embed`——公开仓不放部署机的地址。
+
+部署时必须覆盖它，二选一：
+
+- profile 的 `dsh-chatlog` 段写 `apiUrl`（只写 base，代码自己拼 `/embed`；dim 1024 在 py 侧写死）；
+- 或设环境变量 `EMBED_API`（写到 `/embed` 为止，优先级高于 py 里的默认值）。
+
+`scripts/chat_index.sh` 在调 python 之前把 `EMBED_API` 默认回落到部署方自己的 embedding 服务，
+所以 systemd timer 和插件 `chat_index` spawn 的两条路都不会踩占位地址；要换服务仍用 `EMBED_API` 覆盖。
+
+默认值没被覆盖时会怎样：查询和建索引都因为 DNS 解析失败直接抛错，没有关键词兜底——
+`chat_recall` 当场报错，`build_chat_index.py` 在第 1 批重试三次后 `sys.exit`，库一个字节不动。
 
 ## 自动更新
 
-- `chat-index.timer`（systemd user，每天 04:30）跑 `scripts/chat_index.sh` 全量重建
+- `chat-index.timer`（systemd user，`OnCalendar=*:0/10:00`，每 10 分钟）跑 `scripts/chat_index.sh` 全量重建
 - 库文件 mtime/size 一变，插件下次查询自动重载，不用重启宿主
 - 旧块按文本哈希复用向量，只有新块才送 embedding 服务（一次几百块也就几十秒）
 
