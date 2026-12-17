@@ -34,9 +34,11 @@ DIM = 1024
 
 def say(msg):
     # progress.sh 2026-11-01 挪进了 attic/，有的地方干脆没有；
-    # 有就用，没有就静默跳过，别每轮往日志里刷报错
+    # 有就用，没有就写标准输出（timer 的 StandardOutput 追加进 chat-index.log），
+    # 别静默：2026-12-18 补索引那次整整六十分钟一句日志都没有，进度只能拿 ss 数连接猜。
     script = os.path.join(ROOT, "progress.sh")
     if not os.path.exists(script):
+        print(msg, flush=True)
         return
     try:
         subprocess.run(["bash", script, JOB, msg], timeout=20, check=False)
