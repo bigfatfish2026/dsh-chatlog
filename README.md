@@ -26,16 +26,17 @@ bash scripts/chat_index.sh          # extract + embed，直接写 chatdb/chat.db
 工具调用、工具结果、system 提示、运行时上下文全部丢弃；打成 350–900 字的块，
 块内保留「主人：」「鱼鱼：」标记；同内容块按哈希去重（fork 出来的会话不重复占位）。
 
-`scripts/build_chat_index.py` 用 bge-m3 打 1024 维向量。地址取自 `EMBED_API`，仓库里只留占位域名
-`https://api.example.com/embed`——公开仓不放部署机的地址。
+`scripts/build_chat_index.py` 用 bge-m3 打 1024 维向量。地址取自 `EMBED_API`，py 里的默认值只是占位域名
+`https://api.example.com/embed`，按那个字面值发请求必然解析失败，等于没配。
 
 部署时必须覆盖它，二选一：
 
 - profile 的 `dsh-chatlog` 段写 `apiUrl`（只写 base，代码自己拼 `/embed`；dim 1024 在 py 侧写死）；
 - 或设环境变量 `EMBED_API`（写到 `/embed` 为止，优先级高于 py 里的默认值）。
 
-`scripts/chat_index.sh` 在调 python 之前把 `EMBED_API` 默认回落到部署方自己的 embedding 服务，
-所以 systemd timer 和插件 `chat_index` spawn 的两条路都不会踩占位地址；要换服务仍用 `EMBED_API` 覆盖。
+`scripts/chat_index.sh` 在调 python 之前把 `EMBED_API` 默认回落到 embedding 服务，所以 systemd timer
+和插件 `chat_index` spawn 的两条路都不会踩占位地址。这一行里写的是本仓部署机用的地址，
+换部署记得跟着改，或用 `EMBED_API` 覆盖（优先级更高）。
 
 默认值没被覆盖时会怎样：查询和建索引都因为 DNS 解析失败直接抛错，没有关键词兜底——
 `chat_recall` 当场报错，`build_chat_index.py` 在第 1 批重试三次后 `sys.exit`，库一个字节不动。
