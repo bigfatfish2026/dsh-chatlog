@@ -20,6 +20,11 @@ bash scripts/chat_index.sh          # extract + embed，直接写 chatdb/chat.db
 
 数据目录默认 `~/fatfish/chatdb`，可用 `CHATDB_DIR` 覆盖。
 
+手动跑要自己给 embedding 地址：先 `export EMBED_API=http://<你的服务>/embed`（写到 `/embed`）。
+不给的话脚本回落到 `http://localhost:8080/embed`，本机没这个服务就立刻连接拒绝——第一批就报错退出，
+是快失败，不是静默拖死。systemd timer 和插件触发的重建不靠这个环境变量，地址在 unit 的
+`Environment=` 里注入。
+
 ## 数据从哪来
 
 `scripts/extract_sessions.py` 只保留 `user/message` 和 `assistant/message` 的正文，
